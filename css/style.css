@@ -296,3 +296,11 @@ footer {
     position: fixed;
   }
 }
+
+/* Very narrow phones (e.g. 320px): keep the language switch clear of the nav */
+@media (max-width: 359px) {
+  nav { gap: 7px; }
+  nav a,
+  .lang-switch,
+  .lang-switch a { letter-spacing: 1px; }
+}

@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ioannis Galbos</title>
+  <meta name="description" content="Ioannis Galbos is an electronic music artist and producer based in Stockholm. Bio, music and contact." />
+  <link rel="canonical" href="https://ioannisgalbos.se/">
+  <link rel="alternate" hreflang="en" href="https://ioannisgalbos.se/">
+  <link rel="alternate" hreflang="sv" href="https://ioannisgalbos.se/sv/">
+  <link rel="alternate" hreflang="x-default" href="https://ioannisgalbos.se/">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +71,13 @@
 
   <div class="main-wrapper" id="main-wrapper">
 
-    <nav>
+    <div class="lang-switch">
+      <span lang="en" aria-current="true" title="English">EN</span>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <a href="sv/" data-base="sv/" hreflang="sv" lang="sv" aria-label="Svenska" title="Svenska">SV</a>
+    </div>
+
+    <nav aria-label="Main">
       <a href="#" data-panel="home" class="active-link">Home</a>
       <a href="#" data-panel="bio">Bio</a>
       <a href="#" data-panel="discography">Music</a>
@@ -143,32 +154,49 @@ He has closely collaborated with the electronic music organisation Loomynum Coll
   <script>
     const links = document.querySelectorAll("nav a");
     const panels = document.querySelectorAll(".panel");
+    const langLinks = document.querySelectorAll(".lang-switch a[data-base]");
     const bg1 = document.querySelector(".bg-1");
     const bg2 = document.querySelector(".bg-2");
 
     let currentBg = 1;
+
+    function showPanel(link, toggleBg) {
+      // Toggle Panels
+      links.forEach(l => l.classList.remove("active-link"));
+      link.classList.add("active-link");
+      panels.forEach(p => p.classList.remove("active"));
+      const id = link.dataset.panel;
+      document.getElementById(id).classList.add("active");
+
+      // Keep the URL hash and the language switch in sync with the open panel
+      const hash = id === "home" ? "" : "#" + id;
+      history.replaceState(null, "", location.pathname + location.search + hash);
+      langLinks.forEach(a => a.setAttribute("href", a.dataset.base + hash));
+
+      // Toggle Backgrounds (Keeping everything strictly black)
+      if (!toggleBg) return;
+      if (currentBg === 1) {
+        bg1.style.opacity = "0";
+        bg2.style.opacity = "1";
+        currentBg = 2;
+      } else {
+        bg1.style.opacity = "1";
+        bg2.style.opacity = "0";
+        currentBg = 1;
+      }
+    }
+
     links.forEach(link => {
       link.addEventListener("click", e => {
         e.preventDefault();
-
-        // Toggle Panels
-        links.forEach(l => l.classList.remove("active-link"));
-        link.classList.add("active-link");
-        panels.forEach(p => p.classList.remove("active"));
-        document.getElementById(link.dataset.panel).classList.add("active");
-
-        // Toggle Backgrounds (Keeping everything strictly black)
-        if (currentBg === 1) {
-          bg1.style.opacity = "0";
-          bg2.style.opacity = "1";
-          currentBg = 2;
-        } else {
-          bg1.style.opacity = "1";
-          bg2.style.opacity = "0";
-          currentBg = 1;
-        }
+        showPanel(link, true);
       });
     });
+
+    // Open the panel named in the URL hash (e.g. /#bio, /sv/#bio)
+    const start = location.hash.slice(1);
+    const startLink = start && document.querySelector('nav a[data-panel="' + start + '"]');
+    if (startLink) showPanel(startLink, false);
   </script>
 </body>
 </html>

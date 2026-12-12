@@ -32,7 +32,8 @@ nav {
   padding: 10px 0;
 }
 
-nav a {
+nav a,
+.lang-switch a {
   text-decoration: none;
   color: #ffffff !important;
   opacity: 0.7;
@@ -42,10 +43,27 @@ nav a {
   transition: color 1.5s ease;
 }
 
-nav a.active-link {
+nav a.active-link,
+.lang-switch [aria-current] {
   opacity: 1;
   border-bottom: 1px solid #ffffff;
 }
+
+/* Language switch (EN / SV): top right, same look as the nav links */
+.lang-switch {
+  position: absolute;
+  top: 30px;
+  right: 20px;
+  z-index: 11;
+  display: flex;
+  gap: 8px;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+.lang-switch .lang-sep { opacity: 0.7; }
+
 
 main {
   flex: 1;
@@ -254,7 +272,11 @@ footer {
   }
 
   nav { gap: 10px; }
-  nav a { font-size: 0.6rem; }
+  nav a,
+  .lang-switch a { font-size: 0.6rem; }
+
+  /* Language switch stays top right, level with the nav links */
+  .lang-switch { top: 20px; right: 10px; gap: 6px; font-size: 0.6rem; }
 
   .music-scroll-area {
     max-height: 45vh;

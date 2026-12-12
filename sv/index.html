@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ioannis Galbos</title>
+  <meta name="description" content="Ioannis Galbos är artist och producent inom elektronisk musik, baserad i Stockholm. Bio, musik och kontakt." />
+  <link rel="canonical" href="https://ioannisgalbos.se/sv/">
+  <link rel="alternate" hreflang="en" href="https://ioannisgalbos.se/">
+  <link rel="alternate" hreflang="sv" href="https://ioannisgalbos.se/sv/">
+  <link rel="alternate" hreflang="x-default" href="https://ioannisgalbos.se/">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    /* Background setup */
+    .bg-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -2;
+      background-color: #000; 
+      transition: background-color 1.5s ease-in-out;
+    }
+
+    .bg-img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .bg-1 {
+      background-image: url('../images/bg1.jpg');
+      opacity: 1;
+    }
+    .bg-2 {
+      background-image: url('../images/bg2.jpg');
+    }
+
+    /* Shading over the photo: fine dot pattern at 50%, same feel as anthony-rother.com */
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      opacity: .5;
+      background: transparent url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAYAAABWKLW/AAAAFUlEQVR4nGNgYGD4D8R3oBjOQOUAAJAoB+Dwid79AAAAAElFTkSuQmCC') center center repeat;
+    }
+
+    /* Mobile: the portrait photo fills the screen */
+    @media (max-width: 768px) {
+      .bg-img { background-size: cover; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-container" id="bg-container">
+    <div class="bg-img bg-1"></div>
+    <div class="bg-img bg-2"></div>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <div class="main-wrapper" id="main-wrapper">
+
+    <div class="lang-switch">
+      <a href="../" data-base="../" hreflang="en" lang="en" aria-label="English" title="English">EN</a>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <span lang="sv" aria-current="true" title="Svenska">SV</span>
+    </div>
+
+    <nav aria-label="Huvudmeny">
+      <a href="#" data-panel="home" class="active-link">Hem</a>
+      <a href="#" data-panel="bio">Bio</a>
+      <a href="#" data-panel="discography">Musik</a>
+      <a href="#" data-panel="impressum">Kontakt</a>
+    </nav>
+
+    <main>
+      <section id="home" class="panel active">
+        <h1>Ioannis Galbos</h1>
+        <p class="tagline">Artist och producent inom elektronisk musik</p>
+      </section>
+
+      <section id="bio" class="panel">
+        <div class="content-panel">
+          <h2>Bio</h2>
+          <p>Ioannis Galbos / Stockholm, Sverige</p>
+          <p>Musik utgiven på LAUS MUSIC – London, Juan’s Kitchen Delights – Skopje och 2 Rhythm 4 Record – Storbritannien.</p>
+          <p>Ioannis Galbos är producent och DJ inom elektronisk musik, med bas i Stockholm och ursprungligen från Skopje. Han tog sina första steg som musiker runt 2005 och har i snart två decennier skapat elektronisk musik för dansgolvet.
+Hans produktioner har getts ut på respekterade skivbolag som LAUS MUSIC (London), Juan’s Kitchen Delights (Skopje) och 2 Rhythm 4 Record (Storbritannien). Han hämtar inspiration från artister som Lawrence och Tim Paris, och hans ljud kännetecknas av djupa, välbearbetade lager.
+Han har arbetat nära Loomynum Collective, en organisation inom elektronisk musik, och bidragit med DJ-mixar som fått ett stort genomslag på deras plattform. Vid sidan av studioarbetet har han spelat på utvalda undergroundkvällar för en hängiven publik.</p>
+        </div>
+      </section>
+
+      <section id="discography" class="panel">
+        <div class="music-scroll-area">
+          <div class="music-stack">
+            <h3 class="music-heading">Utgiven och outgiven musik</h3>
+            <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%3Aplaylists%3A2171111465%3Fsecret_token%3Ds-GejCYioKyrM&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+            <h3 class="music-heading">Mixar för Loomynum Collective</h3>
+            <iframe width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A1724244144&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+            <iframe width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A1471345969&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+            <h3 class="music-heading">Mixar</h3>
+            <iframe width="100%" height="120" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fioannisgalbos%2Fkickass-techno%2F" frameborder="0"></iframe>
+            <iframe width="100%" height="120" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fioannisgalbos%2Ftechno-mix%2F" frameborder="0"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section id="impressum" class="panel">
+        <div class="content-panel">
+          <h2>kontaktuppgifter</h2>
+          <h3>Kontakt:</h3>
+          <p>Ioannis Galbos<br>
+            Ormingeringen 73<br>
+            132 33 Stockholm / Sverige<br>
+            Tel: <a href="tel:+46768045055">+46 76 804 5055</a><br>
+            <a href="mailto:contact@ioannisgalbos.se">contact@ioannisgalbos.se</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <hr class="footer-line">
+      <div class="socials">
+        <a href="https://ioannisgalbos.bandcamp.com/" target="_blank" rel="noopener noreferrer"><img src="../icons/bandcamp.png" alt="Bandcamp"></a>
+        <a href="https://soundcloud.com/ioannisgalbos" target="_blank" rel="noopener noreferrer"><img src="../icons/soundcloud.svg" alt="Soundcloud"></a>
+        <a href="https://www.youtube.com/@IoannisGalbos" target="_blank" rel="noopener noreferrer"><img src="../icons/youtube.png" alt="Youtube"></a>
+        <a href="https://open.spotify.com/artist/6sN8etgNcHGLmcrFZQH4Q4" target="_blank" rel="noopener noreferrer"><img src="../icons/spotify.png" alt="Spotify"></a>
+        <a href="https://mixcloud.com/ioannisgalbos" target="_blank" rel="noopener noreferrer"><img src="../icons/mixcloud.png" alt="Mixcloud"></a>
+        <a href="https://www.beatport.com/artist/ioannis-galbos/1023769" target="_blank" rel="noopener noreferrer"><img src="../icons/beatport.png" alt="Beatport"></a>
+        <a href="https://www.discogs.com/artist/6166704-Ioannis-Galbos" target="_blank" rel="noopener noreferrer"><img src="../icons/discogs.png" alt="Discogs"></a>
+        <a href="https://music.apple.com/us/artist/ioannis-galbos/1594453757" target="_blank" rel="noopener noreferrer"><img src="../icons/applemusic.png" alt="Apple Music"></a>
+        <a href="https://www.junodownload.com/artists/Ioannis+Galbos/releases/" target="_blank" rel="noopener noreferrer"><img src="../icons/junodownload.png" alt="Juno Download"></a>
+        <a href="https://instagram.com/ioannisgalbos" target="_blank" rel="noopener noreferrer"><img src="../icons/instagram.png" alt="Instagram"></a>
+      </div>
+      
+      <div class="copyright">
+        © 2026 Ioannis Galbos. Alla rättigheter förbehållna.
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const links = document.querySelectorAll("nav a");
+    const panels = document.querySelectorAll(".panel");
+    const langLinks = document.querySelectorAll(".lang-switch a[data-base]");
+    const bg1 = document.querySelector(".bg-1");
+    const bg2 = document.querySelector(".bg-2");
+
+    let currentBg = 1;
+
+    function showPanel(link, toggleBg) {
+      // Toggle Panels
+      links.forEach(l => l.classList.remove("active-link"));
+      link.classList.add("active-link");
+      panels.forEach(p => p.classList.remove("active"));
+      const id = link.dataset.panel;
+      document.getElementById(id).classList.add("active");
+
+      // Keep the URL hash and the language switch in sync with the open panel
+      const hash = id === "home" ? "" : "#" + id;
+      history.replaceState(null, "", location.pathname + location.search + hash);
+      langLinks.forEach(a => a.setAttribute("href", a.dataset.base + hash));
+
+      // Toggle Backgrounds (Keeping everything strictly black)
+      if (!toggleBg) return;
+      if (currentBg === 1) {
+        bg1.style.opacity = "0";
+        bg2.style.opacity = "1";
+        currentBg = 2;
+      } else {
+        bg1.style.opacity = "1";
+        bg2.style.opacity = "0";
+        currentBg = 1;
+      }
+    }
+
+    links.forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        showPanel(link, true);
+      });
+    });
+
+    // Open the panel named in the URL hash (e.g. /#bio, /sv/#bio)
+    const start = location.hash.slice(1);
+    const startLink = start && document.querySelector('nav a[data-panel="' + start + '"]');
+    if (startLink) showPanel(startLink, false);
+  </script>
+</body>
+</html>
